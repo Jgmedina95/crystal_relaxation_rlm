@@ -1,0 +1,34 @@
+[project]
+name = "crystal-relaxation-rlm"
+description = "Crystal relaxation environment for RLM training, with multiple rubrics including format, composition, bond lengths, and formation energy."
+tags = ["placeholder-tag", "train", "eval"]
+version = "0.1.1"
+requires-python = ">=3.10"
+dependencies = [
+    "verifiers>=0.1.12",
+    "numpy>=1.26.0",
+    "pymatgen>=2024.5.1",
+    "ase>=3.22.1",
+    "fastapi>=0.111.0",
+    "uvicorn>=0.30.0",
+    "chgnet>=0.3.0",
+    "torch>=2.1.0",
+    "huggingface_hub>=0.24.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+include = [
+    "crystal_relaxation_rlm.py",
+    "harness.py",
+    "taskset.py",
+    "skills/**",
+    "pyproject.toml",
+]
+
+[tool.verifiers.eval]
+num_examples = 5
+rollouts_per_example = 3
